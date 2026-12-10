@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+{% block title %}Analytics &amp; AI Evaluation | Smart Community Solver{% endblock %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+  <aside class="dashboard-sidebar">
+    <div class="mb-3 pb-3 border-bottom">
+      <div class="fw-bold text-primary"><i class="bi bi-shield-lock me-1"></i>Admin Control</div>
+      <div class="small text-muted">Signed in as {{ current_admin.username }}</div>
+    </div>
+    <nav>
+      <a class="sidebar-link" href="{{ url_for('admin.dashboard') }}">
+        <i class="bi bi-speedometer2"></i>Admin Dashboard
+      </a>
+      <a class="sidebar-link" href="{{ url_for('admin.manage_complaints') }}">
+        <i class="bi bi-kanban"></i>Manage Complaints
+      </a>
+      <a class="sidebar-link" href="{{ url_for('admin.view_users') }}">
+        <i class="bi bi-people"></i>Citizens Directory
+      </a>
+      <a class="sidebar-link active" href="{{ url_for('admin.analytics') }}">
+        <i class="bi bi-bar-chart-line"></i>Analytics &amp; AI Metrics
+      </a>
+    </nav>
+  </aside>
+
+  <div class="dashboard-content">
+    <div class="mb-4">
+      <h1 class="h3 fw-bold mb-1">Analytics &amp; AI Model Evaluation</h1>
+      <p class="text-muted small mb-0">Real-time database statistics paired with transparent Scikit-learn model metrics.</p>
+    </div>
+
+    <!-- KPI Row -->
+    <div class="row g-3 mb-4">
+      <div class="col-sm-6 col-xl-3">
+        <div class="card card-clean stat-card p-3 h-100">
+          <div class="text-muted small fw-semibold">Total Complaints</div>
+          <div class="stat-value mt-1">{{ kpis.total }}</div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-xl-3">
+        <div class="card card-clean stat-card stat-green p-3 h-100">
+          <div class="text-muted small fw-semibold">Resolution Rate</div>
+          <div class="stat-value mt-1">{{ kpis.resolution_rate }}%</div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-xl-3">
+        <div class="card card-clean stat-card stat-blue p-3 h-100">
+          <div class="text-muted small fw-semibold">Avg. Resolution Time</div>
+          <div class="stat-value mt-1">{{ kpis.avg_resolution_hours }}h</div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-xl-3">
+        <div class="card card-clean stat-card stat-amber p-3 h-100">
+          <div class="text-muted small fw-semibold">AI Category Match</div>
+          <div class="stat-value mt-1">{{ kpis.ai_agreement_rate }}%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="row g-4 mb-4">
+      <div class="col-lg-6">
+        <div class="card card-clean p-4 h-100">
+          <h2 class="h6 fw-bold mb-3">Complaints by Category</h2>
+          <canvas id="categoryChart" height="220"></canvas>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="card card-clean p-4 h-100">
+          <h2 class="h6 fw-bold mb-3">Complaints by Status</h2>
+          <canvas id="statusChart" height="220"></canvas>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="card card-clean p-4 h-100">
+          <h2 class="h6 fw-bold mb-3">Complaints by Effective Priority</h2>
+          <canvas id="priorityChart" height="220"></canvas>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="card card-clean p-4 h-100">
+          <h2 class="h6 fw-bold mb-3">Monthly Submission Trend</h2>
+          <canvas id="monthlyChart" height="220"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Evaluation Transparency -->
+    <div class="card card-clean p-4">
+      <h2 class="h5 fw-bold mb-3"><i class="bi bi-cpu me-2"></i>AI Model Evaluation &amp; Limitations</h2>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="p-3 bg-light rounded-3 h-100">
+            <h3 class="h6 fw-bold text-primary">Category Classifier</h3>
+            <div class="small text-muted mb-2">{{ model_metrics.category_classifier.algorithm }}</div>
+            <ul class="small mb-0 ps-3">
+              <li>Dataset Size: {{ model_metrics.dataset_size }} labeled samples</li>
+              <li>Holdout Test Accuracy: <strong>{{ (model_metrics.category_classifier.holdout_accuracy * 100) | round(1) }}%</strong></li>
+              <li>Holdout Macro F1: <strong>{{ (model_metrics.category_classifier.holdout_macro_f1 * 100) | round(1) }}%</strong></li>
+              <li>5-Fold CV Accuracy: <strong>{{ (model_metrics.category_classifier.cv_5fold_mean_accuracy * 100) | round(1) }}%</strong></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="p-3 bg-light rounded-3 h-100">
+            <h3 class="h6 fw-bold text-primary">Priority Predictor</h3>
+            <div class="small text-muted mb-2">{{ model_metrics.priority_classifier.algorithm }}</div>
+            <ul class="small mb-0 ps-3">
+              <li>Dataset Size: {{ model_metrics.dataset_size }} labeled samples</li>
+              <li>Holdout Test Accuracy: <strong>{{ (model_metrics.priority_classifier.holdout_accuracy * 100) | round(1) }}%</strong></li>
+              <li>Holdout Macro F1: <strong>{{ (model_metrics.priority_classifier.holdout_macro_f1 * 100) | round(1) }}%</strong></li>
+              <li>5-Fold CV Accuracy: <strong>{{ (model_metrics.priority_classifier.cv_5fold_mean_accuracy * 100) | round(1) }}%</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="h6 fw-bold">Documented Limitations</h3>
+      <ul class="small text-muted mb-0">
+        {% for lim in model_metrics.limitations %}
+          <li>{{ lim }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const data = {{ chart_data | tojson }};
+
+    new Chart(document.getElementById("categoryChart"), {
+      type: "bar",
+      data: {
+        labels: data.categories.labels,
+        datasets: [{
+          label: "Complaints",
+          data: data.categories.values,
+          backgroundColor: "#0f2942",
+          borderRadius: 6
+        }]
+      },
+      options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+    });
+
+    new Chart(document.getElementById("statusChart"), {
+      type: "doughnut",
+      data: {
+        labels: data.statuses.labels,
+        datasets: [{
+          data: data.statuses.values,
+          backgroundColor: ["#f59e0b", "#0284c7", "#16a34a", "#dc2626"]
+        }]
+      },
+      options: { responsive: true }
+    });
+
+    new Chart(document.getElementById("priorityChart"), {
+      type: "bar",
+      data: {
+        labels: data.priorities.labels,
+        datasets: [{
+          label: "Count",
+          data: data.priorities.values,
+          backgroundColor: ["#dc2626", "#f59e0b", "#64748b"],
+          borderRadius: 6
+        }]
+      },
+      options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+    });
+
+    new Chart(document.getElementById("monthlyChart"), {
+      type: "line",
+      data: {
+        labels: data.monthly.labels,
+        datasets: [{
+          label: "Monthly Reports",
+          data: data.monthly.values,
+          borderColor: "#15803d",
+          backgroundColor: "rgba(21, 128, 61, 0.15)",
+          fill: true,
+          tension: 0.3
+        }]
+      },
+      options: { responsive: true, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+    });
+  });
+</script>
+{% endblock %}
+

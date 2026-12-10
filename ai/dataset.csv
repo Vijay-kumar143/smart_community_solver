@@ -1,0 +1,212 @@
+text,category,priority
+"There is a big hole on the road near the main intersection causing vehicle damage",Road Pothole,High
+"Deep pothole in the middle of the lane dangerous for two wheelers",Road Pothole,High
+"Large pothole filled with rainwater on school bus route",Road Pothole,High
+"Road surface is broken with multiple deep craters after heavy rain",Road Pothole,High
+"Cracked asphalt and sunken road patch near hospital entrance",Road Pothole,High
+"Dangerous pothole causing sudden braking and near accidents",Road Pothole,High
+"Wide pothole on highway service road damaging car tires",Road Pothole,High
+"Collapsed pavement edge creating a huge pit on the street",Road Pothole,High
+"Small pothole forming near the residential street corner",Road Pothole,Medium
+"Uneven road surface and crumbling tarmac along market avenue",Road Pothole,Medium
+"Road patching came off leaving rough gravel and holes",Road Pothole,Medium
+"Bump and broken asphalt near the community center gate",Road Pothole,Medium
+"Multiple shallow potholes along the colony internal road",Road Pothole,Medium
+"Damaged speed breaker and broken road surface near park",Road Pothole,Medium
+"Minor cracks and small pit in the side lane pavement",Road Pothole,Low
+"Slight road depression near parking bay needs resurfacing",Road Pothole,Low
+"Peeling road tar on quiet cul-de-sac street",Road Pothole,Low
+"Road repair left loose stones and a shallow hole",Road Pothole,Medium
+"Two wheelers skidding due to broken road pothole near bridge",Road Pothole,High
+"Big hole on the road blocking smooth traffic flow",Road Pothole,High
+"Pothole right in front of pedestrian crossing needs urgent filling",Road Pothole,High
+"Worn out road lane with potholes outside railway station",Road Pothole,Medium
+"Shallow depression in asphalt near residential block B",Road Pothole,Low
+"Severe road cave-in and deep pothole near bus depot",Road Pothole,High
+"Asphalt erosion creating rough pits along avenue 4",Road Pothole,Medium
+"Heavy truck traffic created deep wheel ruts and potholes",Road Pothole,High
+"Minor surface cracks on residential lane",Road Pothole,Low
+"Broken road patch near grocery plaza",Road Pothole,Medium
+"Pothole outside elementary school gate risking student safety",Road Pothole,High
+"Rough uneven street surface after utility digging",Road Pothole,Medium
+"Garbage is accumulating near our house for the past four days",Garbage,Medium
+"Overflowing trash bins attracting stray dogs and flies",Garbage,High
+"Huge pile of rotting household waste dumped on the street corner",Garbage,High
+"Municipal garbage truck has not collected trash this week",Garbage,Medium
+"Illegal dumping of construction debris and plastic waste near canal",Garbage,High
+"Overflowing community dumpster spilling trash onto the sidewalk",Garbage,High
+"Foul smell from uncollected garbage pile beside apartment building",Garbage,High
+"Trash bags torn open and scattered across the residential lane",Garbage,Medium
+"Public dustbin is full and needs immediate emptying",Garbage,Medium
+"Decomposing organic waste piled near vegetable market",Garbage,High
+"Garbage heap blocking half of the neighborhood road",Garbage,High
+"Waste collection skipped for three consecutive days in sector 5",Garbage,Medium
+"Stray animals spreading uncollected rubbish around street bins",Garbage,Medium
+"Plastic bottles and food waste dumped behind bus shelter",Garbage,Low
+"Dry leaves and garden waste bags waiting for pickup",Garbage,Low
+"Small pile of household trash left beside park fence",Garbage,Low
+"Medical and hazardous waste mixed in open street bin",Garbage,High
+"Garbage bin damaged and leaking smelly leachate on pavement",Garbage,High
+"Accumulated solid waste near school boundary wall",Garbage,High
+"Overflowing trash container at shopping complex entrance",Garbage,Medium
+"Uncollected waste sacks piling up outside residential complex",Garbage,Medium
+"Broken garbage bin needs replacement and clearing",Garbage,Low
+"Stinking garbage mound creating mosquito breeding spot",Garbage,High
+"Weekend waste not cleared from community collection point",Garbage,Medium
+"Trash overflowing onto pedestrian walkway near metro station",Garbage,Medium
+"Open dumping ground forming on empty plot next to homes",Garbage,High
+"Dustbin missing lid causing waste to scatter in wind",Garbage,Low
+"Rotting food waste dumped outside restaurant alley",Garbage,High
+"Daily garbage pickup missed on elm street",Garbage,Medium
+"Pile of discarded packaging and cardboard near corner shop",Garbage,Low
+"Water is leaking from the pipeline near the main valve",Water Leakage,High
+"Burst underground water pipe flooding the street since morning",Water Leakage,High
+"Clean drinking water gushing out from broken supply line",Water Leakage,High
+"Continuous water pipeline leak wasting thousands of liters daily",Water Leakage,High
+"Broken municipal water main causing low pressure in nearby homes",Water Leakage,High
+"Water seeping out of road joints from damaged supply pipe",Water Leakage,Medium
+"Leaking fire hydrant valve spraying water onto sidewalk",Water Leakage,High
+"Pipe joint leakage near overhead water tank junction",Water Leakage,Medium
+"Slow water drip from roadside meter connection box",Water Leakage,Low
+"Damaged PVC water line leaking muddy water into street",Water Leakage,High
+"Public drinking water tap broken and running nonstop",Water Leakage,Medium
+"Underground water supply leakage causing road pavement to sink",Water Leakage,High
+"Corroded water pipe spraying fine mist near boundary wall",Water Leakage,Medium
+"Minor leak at community borewell pipe coupling",Water Leakage,Low
+"Water pooling around street junction due to concealed pipe leak",Water Leakage,Medium
+"Ruptured main water pipeline disrupting neighborhood water supply",Water Leakage,High
+"Valve chamber overflowing with clean water near park gate",Water Leakage,Medium
+"Steady trickle of water from cracked municipal pipe",Water Leakage,Low
+"Leakage in water distribution pipe contaminating supply with dirt",Water Leakage,High
+"Roadside water line leaking continuously for two days",Water Leakage,Medium
+"Broken service pipe connecting main line to residential lane",Water Leakage,Medium
+"Severe water pipe burst creating deep puddle on main road",Water Leakage,High
+"Water oozing from pavement crack above water main",Water Leakage,Medium
+"Dripping municipal tap at public square",Water Leakage,Low
+"Leaking water booster pump flange at pumping station",Water Leakage,Medium
+"High pressure water jet escaping damaged street pipeline",Water Leakage,High
+"Old iron water pipe cracked and leaking near curb",Water Leakage,Medium
+"Small seepage near water meter pit on footpath",Water Leakage,Low
+"Major pipeline rupture flooding ground floor shops",Water Leakage,High
+"Water wastage from broken standpost in lane 3",Water Leakage,Medium
+"Drainage water is overflowing onto the street after light rain",Drainage,High
+"Blocked stormwater drain causing severe waterlogging near homes",Drainage,High
+"Open manhole with sewage overflowing onto the main road",Drainage,High
+"Clogged gutter and drain pipe backing up dirty water into alley",Drainage,High
+"Broken drainage cover posing extreme hazard to pedestrians",Drainage,High
+"Sewage drain blocked with plastic causing foul water stagnation",Drainage,High
+"Stormwater grate completely choked with mud and silt",Drainage,Medium
+"Dirty wastewater flowing down the road from blocked sewer",Drainage,High
+"Drainage canal overflowing behind residential block",Drainage,High
+"Slow draining street gutter leaving puddles after rain",Drainage,Medium
+"Collapsed underground sewer line causing sinkhole and odor",Drainage,High
+"Missing iron grate over deep roadside drainage channel",Drainage,High
+"Clogged roadside culvert flooding entrance of clinic",Drainage,High
+"Drainage pipe crack leaking foul sewage water",Drainage,High
+"Stagnant drain water breeding mosquitoes near playground",Drainage,Medium
+"Blocked storm drain at intersection needs desilting",Drainage,Medium
+"Manhole lid misaligned and rattling when cars pass",Drainage,Medium
+"Sewer backflow entering street level garages",Drainage,High
+"Drainage channel full of debris before monsoon season",Drainage,Medium
+"Minor blockage in side street rainwater drain",Drainage,Low
+"Slight odor from roadside drainage vent",Drainage,Low
+"Overflowing septic and storm drain junction on avenue",Drainage,High
+"Silt buildup inside covered drain reducing water flow",Drainage,Medium
+"Broken concrete slab over neighborhood drainage line",Drainage,Medium
+"Standing dirty water near bus stop due to clogged drain",Drainage,Medium
+"Severe sewage overflow contaminating residential street",Drainage,High
+"Drainage cleaning debris left beside clogged gully trap",Drainage,Low
+"Choked street drain causing knee deep water during rain",Drainage,High
+"Partial blockage in footpath drainage inlet",Drainage,Low
+"Leaking sewer manhole flooding sidewalk with black water",Drainage,High
+"Street light is not working on the main road creating darkness",Streetlight,High
+"Entire row of five streetlights turned off along dark highway",Streetlight,High
+"Flickering street lamp pole sparking during rain",Streetlight,High
+"Broken streetlight pole leaning dangerously over sidewalk",Streetlight,High
+"Dark unlit street corner near girls hostel needs urgent lamp fix",Streetlight,High
+"Streetlight bulb fused outside community park gate",Streetlight,Medium
+"Timer fault keeping streetlights off at night and on in daytime",Streetlight,Medium
+"Lamp post wiring exposed at base near pedestrian path",Streetlight,High
+"Dim and failing LED street light on residential lane",Streetlight,Low
+"Two street lights out near railway footbridge",Streetlight,High
+"Street lamp cover shattered after storm winds",Streetlight,Medium
+"Solar street light battery dead on village link road",Streetlight,Medium
+"Non functional streetlight at busy pedestrian zebra crossing",Streetlight,High
+"One lamp post not lighting up in cul-de-sac",Streetlight,Low
+"Streetlight switching on and off repeatedly all night",Streetlight,Low
+"Dark stretch of road near hospital emergency gate",Streetlight,High
+"Exposed live wires hanging from damaged lamp pole",Streetlight,High
+"Streetlight pole knocked down in minor vehicle collision",Streetlight,High
+"Burnt out bulb on street pole number 14",Streetlight,Low
+"Park pathway lights not turning on after sunset",Streetlight,Medium
+"Streetlight flickering intermittently outside school",Streetlight,Medium
+"Dark alley due to broken overhead street lamp",Streetlight,High
+"Loose lamp fixture swinging in wind on street pole",Streetlight,Medium
+"Missing street light bulb in parking lot lane",Streetlight,Low
+"Street illumination completely out across block C",Streetlight,High
+"Damaged streetlight junction box open near sidewalk",Streetlight,High
+"LED street lamp glowing very dimly at street end",Streetlight,Low
+"Traffic junction floodlight not working at night",Streetlight,High
+"Faulty photocell sensor on avenue streetlight",Streetlight,Low
+"Street light pole rusted at base near bus stop",Streetlight,Medium
+"Public toilet near bus stand is filthy and unusable",Public Cleanliness,High
+"Litter and food wrappers scattered throughout children park",Public Cleanliness,Medium
+"Foul odor and unsanitary conditions around market footpath",Public Cleanliness,High
+"Dead animal carcass on roadside needs immediate sanitary removal",Public Cleanliness,High
+"Public plaza covered in spit stains and plastic litter",Public Cleanliness,Medium
+"Dirty railway station approach road full of mud and litter",Public Cleanliness,Medium
+"Overgrown weeds and trash making public walkway unhygienic",Public Cleanliness,Medium
+"Urine stench and lack of cleaning along commercial alley",Public Cleanliness,High
+"Park benches covered in bird droppings and grime",Public Cleanliness,Low
+"Bus shelter floor dirty with spilled drinks and trash",Public Cleanliness,Low
+"Stagnant filthy water and litter near public drinking kiosk",Public Cleanliness,High
+"Community playground sandpit littered with broken glass",Public Cleanliness,High
+"Market street needs sweeping and sanitization after festival",Public Cleanliness,Medium
+"Graffiti and dirty posters defacing public library wall",Public Cleanliness,Low
+"Unsanitary meat shop waste washed onto public pavement",Public Cleanliness,High
+"Dusty and littered pedestrian overpass needs cleaning",Public Cleanliness,Medium
+"Abandoned dirty furniture left on public park lawn",Public Cleanliness,Low
+"Public restroom lacks water and regular cleaning",Public Cleanliness,High
+"Accumulated mud and silt making footpath slippery and dirty",Public Cleanliness,Medium
+"Cigarette butts and wrappers around community clinic entrance",Public Cleanliness,Low
+"Foul smelling wet waste smeared across footpath",Public Cleanliness,High
+"Neglected green belt area filled with plastic litter",Public Cleanliness,Medium
+"Dirty seating area and overflowing ash bins at square",Public Cleanliness,Low
+"Unsanitary condition near school canteen back gate",Public Cleanliness,High
+"Streets not swept for a week in commercial market",Public Cleanliness,Medium
+"Pigeon droppings and filth under flyover pedestrian area",Public Cleanliness,Medium
+"Littered lakefront promenade needs regular sweeping crew",Public Cleanliness,Medium
+"Broken glass bottles scattered on walking track",Public Cleanliness,High
+"Muddy debris left on sidewalk after utility work",Public Cleanliness,Low
+"Public park fountain filled with algae and floating trash",Public Cleanliness,Medium
+"Fallen tree branch blocking half of the residential street",Other,High
+"Damaged traffic sign knocked over at four-way intersection",Other,High
+"Stray aggressive dog pack chasing commuters near park",Other,High
+"Broken pedestrian guardrail along canal walkway",Other,High
+"Illegal roadside parking blocking emergency ambulance access",Other,High
+"Damaged public bench with sharp exposed metal edge",Other,Medium
+"Faded zebra crossing paint near elementary school",Other,Medium
+"Overgrown tree branches blocking traffic signal visibility",Other,High
+"Broken playground swing chain posing injury risk to kids",Other,High
+"Loud late night construction noise violating community hours",Other,Medium
+"Abandoned rusted vehicle parked on street for months",Other,Low
+"Missing street name signboard at main junction",Other,Low
+"Loose paving tiles on public footpath causing tripping",Other,Medium
+"Damaged bus stop shelter roof leaking during rain",Other,Medium
+"Exposed telecom cables hanging low over road",Other,High
+"Broken boundary fence around community sports ground",Other,Low
+"Malfunctioning pedestrian crosswalk signal button",Other,High
+"Beehive formed on low tree branch above footpath",Other,Medium
+"Cracked stone steps at public footbridge",Other,Medium
+"Missing speed limit sign in school zone",Other,High
+"Stray cattle blocking traffic on main avenue",Other,Medium
+"Damaged community notice board glass panel",Other,Low
+"Tree roots uplifting sidewalk slabs making walking hard",Other,Medium
+"Unauthorized banner frames obstructing road view",Other,Low
+"Broken public water cooler stand at bus terminal",Other,Low
+"Noise pollution from faulty generator on street",Other,Medium
+"Cracked concrete bollard on pedestrian zone",Other,Low
+"Sinking paving blocks near ATM vestibule",Other,Medium
+"Faulty traffic mirror at blind street curve",Other,High
+"General civic maintenance issue with broken curb stones",Other,Low
+

@@ -1,0 +1,133 @@
+{
+  "dataset_path": "ai/dataset.csv",
+  "dataset_size": 210,
+  "category_classifier": {
+    "algorithm": "TF-IDF (1-2 ngrams) + LogisticRegression",
+    "total_samples": 210,
+    "train_samples": 168,
+    "test_samples": 42,
+    "holdout_accuracy": 0.7857,
+    "holdout_macro_f1": 0.7725,
+    "cv_5fold_mean_accuracy": 0.8333,
+    "cv_5fold_std": 0.0452,
+    "classes": [
+      "Drainage",
+      "Garbage",
+      "Other",
+      "Public Cleanliness",
+      "Road Pothole",
+      "Streetlight",
+      "Water Leakage"
+    ],
+    "classification_report": {
+      "Drainage": {
+        "precision": 0.8333333333333334,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.8333333333333334,
+        "support": 6.0
+      },
+      "Garbage": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1-score": 0.8,
+        "support": 6.0
+      },
+      "Other": {
+        "precision": 0.6666666666666666,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.4444444444444444,
+        "support": 6.0
+      },
+      "Public Cleanliness": {
+        "precision": 0.8,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.7272727272727273,
+        "support": 6.0
+      },
+      "Road Pothole": {
+        "precision": 0.7142857142857143,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.7692307692307693,
+        "support": 6.0
+      },
+      "Streetlight": {
+        "precision": 0.8333333333333334,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.8333333333333334,
+        "support": 6.0
+      },
+      "Water Leakage": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 6.0
+      },
+      "accuracy": 0.7857142857142857,
+      "macro avg": {
+        "precision": 0.7877551020408163,
+        "recall": 0.7857142857142857,
+        "f1-score": 0.7725163725163725,
+        "support": 42.0
+      },
+      "weighted avg": {
+        "precision": 0.7877551020408164,
+        "recall": 0.7857142857142857,
+        "f1-score": 0.7725163725163724,
+        "support": 42.0
+      }
+    }
+  },
+  "priority_classifier": {
+    "algorithm": "TF-IDF (1-2 ngrams) + LogisticRegression (combined with safety keyword checks at inference)",
+    "total_samples": 210,
+    "train_samples": 168,
+    "test_samples": 42,
+    "holdout_accuracy": 0.5238,
+    "holdout_macro_f1": 0.5045,
+    "cv_5fold_mean_accuracy": 0.5286,
+    "cv_5fold_std": 0.0551,
+    "classes": [
+      "High",
+      "Low",
+      "Medium"
+    ],
+    "classification_report": {
+      "High": {
+        "precision": 0.6,
+        "recall": 0.47368421052631576,
+        "f1-score": 0.5294117647058824,
+        "support": 19.0
+      },
+      "Low": {
+        "precision": 0.5,
+        "recall": 0.375,
+        "f1-score": 0.42857142857142855,
+        "support": 8.0
+      },
+      "Medium": {
+        "precision": 0.47619047619047616,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.5555555555555556,
+        "support": 15.0
+      },
+      "accuracy": 0.5238095238095238,
+      "macro avg": {
+        "precision": 0.5253968253968254,
+        "recall": 0.5051169590643275,
+        "f1-score": 0.5045129162776222,
+        "support": 42.0
+      },
+      "weighted avg": {
+        "precision": 0.536734693877551,
+        "recall": 0.5238095238095238,
+        "f1-score": 0.5195411497932506,
+        "support": 42.0
+      }
+    }
+  },
+  "limitations": [
+    "Trained on a compact domain dataset of community reports; unseen slang or rare phrasing may reduce accuracy.",
+    "TF-IDF represents bag-of-words n-grams and does not capture deep contextual semantics or sarcasm.",
+    "Priority prediction is an assistance tool only; real-world severity depends on local context verified by administrators."
+  ]
+}

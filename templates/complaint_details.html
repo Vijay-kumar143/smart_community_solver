@@ -1,0 +1,235 @@
+{% extends "base.html" %}
+{% block title %}Complaint {{ complaint.complaint_id }} | Smart Community Solver{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <div class="small text-muted fw-semibold">{{ complaint.complaint_id }}</div>
+    <h1 class="h3 fw-bold mb-0">{{ complaint.title }}</h1>
+  </div>
+  <div class="d-flex gap-2">
+    {% if is_admin %}
+      <a href="{{ url_for('admin.manage_complaints') }}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left me-1"></i>Back to Manage Complaints
+      </a>
+    {% else %}
+      <a href="{{ url_for('complaints.my_complaints') }}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left me-1"></i>Back to My Complaints
+      </a>
+    {% endif %}
+  </div>
+</div>
+
+<div class="row g-4">
+  <!-- Main Complaint Details -->
+  <div class="col-lg-8">
+    <div class="card card-clean p-4 mb-4">
+      <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+        {% set st_class = 'status-' + complaint.status.lower().replace(' ', '-') %}
+        <span class="badge-status {{ st_class }}">{{ complaint.status }}</span>
+        {% set eff_pri = complaint.effective_priority %}
+        <span class="badge-status priority-{{ eff_pri.lower() }}">Priority: {{ eff_pri }}</span>
+        <span class="badge bg-light text-dark border">{{ complaint.category.category_name }}</span>
+      </div>
+
+      <h2 class="h6 fw-bold text-uppercase text-muted mb-2">Description</h2>
+      <p class="mb-4">{{ complaint.description }}</p>
+
+      <div class="row g-3 small mb-4">
+        <div class="col-md-6">
+          <div class="p-3 bg-light rounded-3 h-100">
+            <div class="text-muted fw-semibold mb-1"><i class="bi bi-geo-alt me-1"></i>Location</div>
+            <div>{{ complaint.location }}</div>
+            {% if complaint.latitude is not none and complaint.longitude is not none %}
+              <div class="text-muted mt-1">Coords: {{ complaint.latitude }}, {{ complaint.longitude }}</div>
+            {% endif %}
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="p-3 bg-light rounded-3 h-100">
+            <div class="text-muted fw-semibold mb-1"><i class="bi bi-clock me-1"></i>Timestamps</div>
+            <div>
+              <strong>Observed:</strong>
+              {{ complaint.incident_datetime.strftime('%Y-%m-%d %H:%M') if complaint.incident_datetime else 'N/A' }}
+            </div>
+            <div><strong>Submitted:</strong> {{ complaint.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+            <div><strong>Last Updated:</strong> {{ complaint.updated_at.strftime('%Y-%m-%d %H:%M') }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Assistance Summary -->
+      <div class="ai-assistant-panel p-3 mb-4">
+        <div class="fw-bold text-success small mb-1">
+          <i class="bi bi-cpu me-1"></i>AI Analysis Metadata
+        </div>
+        <div class="row g-2 small">
+          <div class="col-sm-6">
+            <strong>AI Predicted Category:</strong> {{ complaint.predicted_category or 'N/A' }}
+          </div>
+          <div class="col-sm-6">
+            <strong>AI Suggested Priority:</strong> {{ complaint.predicted_priority }}
+            {% if complaint.assigned_priority %}
+              <span class="text-primary">(Admin Final: {{ complaint.assigned_priority }})</span>
+            {% endif %}
+          </div>
+        </div>
+        <div class="text-muted mt-1" style="font-size: 0.78rem;">
+          AI priority is an automated assistance indicator; administrators determine the final priority and resolution plan.
+        </div>
+      </div>
+
+      {% if complaint.admin_remarks %}
+        <div class="alert alert-info mb-4">
+          <div class="fw-bold small mb-1"><i class="bi bi-chat-left-text me-1"></i>Latest Administrator Remarks</div>
+          <div class="small mb-0">{{ complaint.admin_remarks }}</div>
+        </div>
+      {% endif %}
+
+      <!-- Map Pin -->
+      {% if complaint.latitude is not none and complaint.longitude is not none %}
+        <h2 class="h6 fw-bold text-uppercase text-muted mb-2">Pinned Location Map</h2>
+        <div id="detailMap" class="map-container map-container-sm mb-2"></div>
+      {% endif %}
+    </div>
+
+    <!-- Status History Timeline -->
+    <div class="card card-clean p-4">
+      <h2 class="h5 fw-bold mb-3"><i class="bi bi-clock-history me-2"></i>Status History &amp; Audit Trail</h2>
+      {% if complaint.status_history %}
+        <div class="timeline">
+          {% for item in complaint.status_history %}
+            <div class="timeline-item">
+              <div class="fw-semibold">
+                {% if item.previous_status %}
+                  {{ item.previous_status }} &rarr; <span class="text-primary">{{ item.new_status }}</span>
+                {% else %}
+                  Submitted as <span class="text-primary">{{ item.new_status }}</span>
+                {% endif %}
+              </div>
+              <div class="small text-muted">{{ item.changed_at.strftime('%Y-%m-%d %H:%M UTC') }}</div>
+              {% if item.admin_remarks %}
+                <div class="small mt-1 bg-light p-2 rounded">{{ item.admin_remarks }}</div>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="text-muted small mb-0">No status transitions recorded yet.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Right Column: Uploaded Image & Admin Controls -->
+  <div class="col-lg-4">
+    <div class="card card-clean p-3 mb-4">
+      <h2 class="h6 fw-bold mb-3"><i class="bi bi-image me-1"></i>Uploaded Evidence Photo</h2>
+      {% if complaint.image_filename %}
+        <a href="{{ url_for('static', filename='uploads/' + complaint.image_filename) }}" target="_blank">
+          <img src="{{ url_for('static', filename='uploads/' + complaint.image_filename) }}"
+               alt="Uploaded evidence" class="img-fluid rounded border w-100" style="max-height: 320px; object-fit: cover;">
+        </a>
+        <div class="small text-muted text-center mt-2">Click image to view full resolution</div>
+      {% else %}
+        <div class="text-center py-4 text-muted small">No image uploaded.</div>
+      {% endif %}
+    </div>
+
+    {% if is_admin %}
+      <!-- Reporter Info (Admin Only) -->
+      <div class="card card-clean p-3 mb-4">
+        <h2 class="h6 fw-bold mb-2"><i class="bi bi-person-lines-fill me-1"></i>Reported By Citizen</h2>
+        <div class="small">
+          <div><strong>Name:</strong> {{ complaint.user.full_name }}</div>
+          <div><strong>Email:</strong> {{ complaint.user.email }}</div>
+          <div><strong>Phone:</strong> {{ complaint.user.phone }}</div>
+          <div><strong>Joined:</strong> {{ complaint.user.created_at.strftime('%Y-%m-%d') }}</div>
+        </div>
+      </div>
+
+      <!-- Admin Management Form -->
+      <div class="card card-clean p-4 border-top border-4 border-primary">
+        <h2 class="h6 fw-bold mb-3"><i class="bi bi-sliders me-1"></i>Admin Resolution Controls</h2>
+        <form method="POST" action="{{ url_for('admin.update_complaint', complaint_code=complaint.complaint_id) }}" data-loading-form>
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+          <div class="mb-3">
+            <label for="status" class="form-label small fw-semibold">Update Status</label>
+            <select class="form-select" id="status" name="status" required>
+              {% for st in ['Pending', 'In Progress', 'Resolved', 'Rejected'] %}
+                <option value="{{ st }}" {% if complaint.status == st %}selected{% endif %}>{{ st }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="assigned_priority" class="form-label small fw-semibold">Assign Final Priority</label>
+            <select class="form-select" id="assigned_priority" name="assigned_priority">
+              <option value="">Use AI Prediction ({{ complaint.predicted_priority }})</option>
+              {% for pri in ['High', 'Medium', 'Low'] %}
+                <option value="{{ pri }}" {% if complaint.assigned_priority == pri %}selected{% endif %}>{{ pri }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="admin_remarks" class="form-label small fw-semibold">Admin Remarks</label>
+            <textarea class="form-control" id="admin_remarks" name="admin_remarks" rows="3"
+                      placeholder="Add action taken or verification notes...">{{ complaint.admin_remarks or '' }}</textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary-custom w-100 mb-3" data-loading-text="Updating...">
+            <i class="bi bi-check2-square me-1"></i>Save Update
+          </button>
+        </form>
+
+        <button type="button" class="btn btn-outline-danger w-100 btn-sm"
+                data-bs-toggle="modal" data-bs-target="#deleteComplaintModal">
+          <i class="bi bi-trash me-1"></i>Delete Spam / Test Complaint
+        </button>
+      </div>
+
+      <!-- Delete Confirmation Modal -->
+      <div class="modal fade" id="deleteComplaintModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title text-danger">Confirm Deletion</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              Are you sure you want to permanently delete complaint <strong>{{ complaint.complaint_id }}</strong>?
+              This action removes the record and its status history.
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+              <form method="POST" action="{{ url_for('admin.delete_complaint', complaint_code=complaint.complaint_id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-danger btn-sm">Yes, Delete Complaint</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% if complaint.latitude is not none and complaint.longitude is not none %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const lat = {{ complaint.latitude }};
+    const lng = {{ complaint.longitude }};
+    const map = L.map("detailMap").setView([lat, lng], 15);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: "&copy; OpenStreetMap contributors"
+    }).addTo(map);
+    L.marker([lat, lng]).addTo(map).bindPopup({{ complaint.location | tojson }}).openPopup();
+  });
+</script>
+{% endif %}
+{% endblock %}
+

@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+{% block title %}Report a Problem | Smart Community Solver{% endblock %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+  <aside class="dashboard-sidebar">
+    <div class="mb-3 pb-3 border-bottom">
+      <div class="fw-bold text-primary">{{ current_user.full_name }}</div>
+      <div class="small text-muted text-truncate">{{ current_user.email }}</div>
+    </div>
+    <nav>
+      <a class="sidebar-link" href="{{ url_for('user.dashboard') }}">
+        <i class="bi bi-speedometer2"></i>Dashboard
+      </a>
+      <a class="sidebar-link active" href="{{ url_for('complaints.report_complaint') }}">
+        <i class="bi bi-plus-circle"></i>Report a Problem
+      </a>
+      <a class="sidebar-link" href="{{ url_for('complaints.my_complaints') }}">
+        <i class="bi bi-list-ul"></i>My Complaints
+      </a>
+      <a class="sidebar-link" href="{{ url_for('user.profile') }}">
+        <i class="bi bi-person-gear"></i>Edit Profile
+      </a>
+    </nav>
+  </aside>
+
+  <div class="dashboard-content">
+    <div class="card card-clean p-4 p-md-5">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <div>
+          <h1 class="h4 fw-bold mb-1">Report a Community Problem</h1>
+          <p class="text-muted small mb-0">Provide accurate details, upload a photo, and pin the location on the map.</p>
+        </div>
+        <button type="button" id="analyzeAiBtn" class="btn btn-outline-success btn-sm">
+          <i class="bi bi-stars me-1"></i>Analyze Text with AI
+        </button>
+      </div>
+
+      <!-- Possible Duplicate Warning (Non-blocking) -->
+      <div id="duplicateWarningBox" class="alert alert-warning d-none mb-4" role="alert">
+        <div class="fw-bold mb-1">
+          <i class="bi bi-exclamation-triangle-fill me-1"></i>
+          Possible Duplicate Complaints Found Nearby
+        </div>
+        <p class="small mb-2">
+          Similar issues have already been reported in this area. You may still submit your complaint if this is a distinct issue or you want to add new photo evidence.
+        </p>
+        <ul id="duplicateList" class="mb-0 ps-3 small"></ul>
+      </div>
+
+      <form method="POST" action="{{ url_for('complaints.report_complaint') }}" enctype="multipart/form-data" data-loading-form>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="row g-3">
+          <div class="col-12">
+            <label for="title" class="form-label fw-semibold">Complaint Title <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" id="title" name="title"
+                   value="{{ form_data.get('title', '') }}" required minlength="5" maxlength="200"
+                   placeholder="e.g., Large pothole near Main Street bus stop">
+          </div>
+
+          <div class="col-12">
+            <label for="description" class="form-label fw-semibold">Problem Description <span class="text-danger">*</span></label>
+            <textarea class="form-control" id="description" name="description" rows="4" required minlength="10"
+                      placeholder="Describe the exact problem, severity, and any safety risks...">{{ form_data.get('description', '') }}</textarea>
+          </div>
+
+          <!-- Live AI Prediction Result Panel -->
+          <div class="col-12">
+            <div id="aiResultBox" class="ai-assistant-panel p-3 d-none">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                <div class="fw-bold text-success">
+                  <i class="bi bi-cpu me-1"></i>AI Assistant Analysis
+                </div>
+                <button type="button" id="applyAiCategoryBtn" class="btn btn-sm btn-accent-green d-none">
+                  Apply Suggested Category
+                </button>
+              </div>
+              <div class="d-flex flex-wrap gap-3 align-items-center small mb-1">
+                <span>
+                  <strong>Predicted Category:</strong>
+                  <span id="aiPredictedCategory" class="fw-semibold text-primary"></span>
+                  (<span id="aiConfidence" class="text-muted"></span>)
+                </span>
+                <span>
+                  <strong>Suggested Priority:</strong>
+                  <span id="aiPredictedPriority" class="badge badge-status"></span>
+                </span>
+              </div>
+              <div id="aiPriorityReason" class="small text-muted"></div>
+              <div class="small text-muted fst-italic mt-1">
+                Note: AI priority prediction is an assistance tool; administrators make the final priority decision.
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <label for="category_id" class="form-label fw-semibold">Problem Category <span class="text-danger">*</span></label>
+            <select class="form-select" id="category_id" name="category_id" required>
+              <option value="">-- Select Category --</option>
+              {% for cat in categories %}
+                <option value="{{ cat.id }}" {% if form_data.get('category_id')|string == cat.id|string %}selected{% endif %}>
+                  {{ cat.category_name }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label for="incident_datetime" class="form-label fw-semibold">Date and Time Observed <span class="text-danger">*</span></label>
+            <input type="datetime-local" class="form-control" id="incident_datetime" name="incident_datetime"
+                   value="{{ form_data.get('incident_datetime', '') }}" required>
+          </div>
+
+          <div class="col-12">
+            <label for="imageInput" class="form-label fw-semibold">
+              Upload Problem Image <span class="text-danger">*</span>
+              <span class="text-muted fw-normal small">(JPG, JPEG, or PNG only, max 5 MB)</span>
+            </label>
+            <input type="file" class="form-control" id="imageInput" name="image"
+                   accept=".jpg,.jpeg,.png,image/jpeg,image/png" required>
+            <div id="imageError" class="text-danger small mt-1"></div>
+            <div id="imagePreviewContainer" class="image-preview-box mt-2 d-none">
+              <img id="imagePreview" src="#" alt="Selected problem preview" class="img-fluid">
+            </div>
+          </div>
+
+          <div class="col-12">
+            <label for="location" class="form-label fw-semibold">Location / Landmark <span class="text-danger">*</span></label>
+            <div class="input-group">
+              <input type="text" class="form-control" id="location" name="location"
+                     value="{{ form_data.get('location', '') }}" required minlength="3" maxlength="255"
+                     placeholder="e.g., Near Central Park Gate, Sector 4, Main Road">
+              <button type="button" id="detectLocationBtn" class="btn btn-outline-primary">
+                <i class="bi bi-crosshair me-1"></i>Use My Current Location
+              </button>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label fw-semibold">Pin Exact Location on Map <span class="text-muted fw-normal small">(Click map or drag marker)</span></label>
+            <div id="reportMap" class="map-container mb-2"></div>
+            <div class="row g-2">
+              <div class="col-sm-6">
+                <div class="input-group input-group-sm">
+                  <span class="input-group-text">Latitude</span>
+                  <input type="text" class="form-control" id="latitude" name="latitude"
+                         value="{{ form_data.get('latitude', '') }}" placeholder="Click map to populate">
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="input-group input-group-sm">
+                  <span class="input-group-text">Longitude</span>
+                  <input type="text" class="form-control" id="longitude" name="longitude"
+                         value="{{ form_data.get('longitude', '') }}" placeholder="Click map to populate">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 pt-3">
+            <button type="submit" class="btn btn-accent-green btn-lg px-4" data-loading-text="Submitting Complaint...">
+              <i class="bi bi-send-check me-2"></i>Submit Complaint
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}Smart Community Problem Solver | AI-Powered Civic Platform{% endblock %}
+
+{% block content %}
+<section class="hero-section mb-4">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-8">
+      <span class="badge bg-success bg-opacity-75 px-3 py-2 mb-3">
+        <i class="bi bi-cpu me-1"></i>AI-Assisted Civic Problem Management
+      </span>
+      <h1 class="display-5 fw-bold mb-3">Report Local Community Problems Faster &amp; Smarter</h1>
+      <p class="lead opacity-75 mb-4">
+        Help improve roads, sanitation, street lighting, water supply, and drainage in your neighborhood.
+        Submit photo evidence, pin exact map locations, and track real-time resolution updates.
+      </p>
+      <div class="d-flex flex-wrap gap-2">
+        {% if current_user %}
+          <a href="{{ url_for('complaints.report_complaint') }}" class="btn btn-accent-green btn-lg">
+            <i class="bi bi-plus-circle me-2"></i>Report a Problem
+          </a>
+          <a href="{{ url_for('user.dashboard') }}" class="btn btn-outline-light btn-lg">
+            <i class="bi bi-speedometer2 me-2"></i>Go to Dashboard
+          </a>
+        {% elif current_admin %}
+          <a href="{{ url_for('admin.dashboard') }}" class="btn btn-accent-green btn-lg">
+            <i class="bi bi-shield-lock me-2"></i>Open Admin Dashboard
+          </a>
+        {% else %}
+          <a href="{{ url_for('auth.register') }}" class="btn btn-accent-green btn-lg">
+            <i class="bi bi-person-plus me-2"></i>Get Started Free
+          </a>
+          <a href="{{ url_for('auth.login') }}" class="btn btn-outline-light btn-lg">
+            <i class="bi bi-box-arrow-in-right me-2"></i>Citizen Login
+          </a>
+          <a href="{{ url_for('auth.admin_login') }}" class="btn btn-outline-light btn-lg">
+            <i class="bi bi-shield-check me-2"></i>Admin Portal
+          </a>
+        {% endif %}
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="bg-white bg-opacity-10 rounded-4 p-4 border border-white border-opacity-25">
+        <h5 class="fw-semibold mb-3"><i class="bi bi-graph-up-arrow me-2"></i>Live Platform Impact</h5>
+        <div class="row g-3 text-center">
+          <div class="col-6">
+            <div class="fs-2 fw-bold">{{ stats.total_complaints }}</div>
+            <div class="small opacity-75">Total Reports</div>
+          </div>
+          <div class="col-6">
+            <div class="fs-2 fw-bold text-success">{{ stats.resolved_complaints }}</div>
+            <div class="small opacity-75">Resolved Issues</div>
+          </div>
+          <div class="col-6">
+            <div class="fs-2 fw-bold text-warning">{{ stats.active_complaints }}</div>
+            <div class="small opacity-75">Active Cases</div>
+          </div>
+          <div class="col-6">
+            <div class="fs-2 fw-bold">{{ stats.total_users }}</div>
+            <div class="small opacity-75">Registered Citizens</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI Capabilities -->
+<section class="mb-5">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h4 fw-bold mb-0">How Our AI &amp; Map Engine Helps</h2>
+    <span class="text-muted small">Built with Scikit-learn &amp; OpenStreetMap</span>
+  </div>
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="card card-clean card-hover h-100 p-4">
+        <div class="text-primary fs-3 mb-2"><i class="bi bi-tags-fill"></i></div>
+        <h3 class="h5 fw-bold">AI Complaint Classification</h3>
+        <p class="text-muted small mb-0">
+          Trained TF-IDF and Logistic Regression text classifier automatically suggests the right department category from your description.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card card-clean card-hover h-100 p-4">
+        <div class="text-danger fs-3 mb-2"><i class="bi bi-exclamation-triangle-fill"></i></div>
+        <h3 class="h5 fw-bold">Priority Assistance</h3>
+        <p class="text-muted small mb-0">
+          Combines ML urgency prediction with safety-keyword checks to estimate High, Medium, or Low priority—while administrators retain final authority.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card card-clean card-hover h-100 p-4">
+        <div class="text-success fs-3 mb-2"><i class="bi bi-geo-alt-fill"></i></div>
+        <h3 class="h5 fw-bold">Nearby Duplicate Detection</h3>
+        <p class="text-muted small mb-0">
+          Checks TF-IDF cosine similarity and geographic distance to warn about similar active reports in your area without blocking submissions.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Supported Categories -->
+<section>
+  <h2 class="h4 fw-bold mb-3">Supported Community Problem Categories</h2>
+  <div class="row g-3">
+    {% for name, desc, count in categories %}
+      <div class="col-sm-6 col-lg-3">
+        <div class="card card-clean card-hover h-100 p-3">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <h3 class="h6 fw-bold text-primary mb-0">{{ name }}</h3>
+            <span class="badge bg-light text-dark border">{{ count }} reports</span>
+          </div>
+          <p class="text-muted small mb-0">{{ desc }}</p>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+

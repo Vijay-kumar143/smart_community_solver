@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+{% block title %}User Dashboard | Smart Community Solver{% endblock %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+  <aside class="dashboard-sidebar">
+    <div class="mb-3 pb-3 border-bottom">
+      <div class="fw-bold text-primary">{{ user.full_name }}</div>
+      <div class="small text-muted text-truncate">{{ user.email }}</div>
+    </div>
+    <nav>
+      <a class="sidebar-link active" href="{{ url_for('user.dashboard') }}">
+        <i class="bi bi-speedometer2"></i>Dashboard
+      </a>
+      <a class="sidebar-link" href="{{ url_for('complaints.report_complaint') }}">
+        <i class="bi bi-plus-circle"></i>Report a Problem
+      </a>
+      <a class="sidebar-link" href="{{ url_for('complaints.my_complaints') }}">
+        <i class="bi bi-list-ul"></i>My Complaints
+      </a>
+      <a class="sidebar-link" href="{{ url_for('user.profile') }}">
+        <i class="bi bi-person-gear"></i>Edit Profile
+      </a>
+    </nav>
+  </aside>
+
+  <div class="dashboard-content">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+      <div>
+        <h1 class="h3 fw-bold mb-1">Citizen Dashboard</h1>
+        <p class="text-muted small mb-0">Track your submitted complaints and community resolution updates.</p>
+      </div>
+      <a href="{{ url_for('complaints.report_complaint') }}" class="btn btn-accent-green">
+        <i class="bi bi-plus-circle me-1"></i>Report New Problem
+      </a>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row g-3 mb-4">
+      <div class="col-sm-6 col-xl-3">
+        <div class="card card-clean stat-card p-3 h-100">
+          <div class="text-muted small fw-semibold">Total Complaints</div>
+          <div class="stat-value mt-1">{{ stats.total }}</div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-xl-3">
+        <div class="card card-clean stat-card stat-amber p-3 h-100">
+          <div class="text-muted small fw-semibold">Pending</div>
+          <div class="stat-value mt-1">{{ stats.pending }}</div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-xl-3">
+        <div class="card card-clean stat-card stat-blue p-3 h-100">
+          <div class="text-muted small fw-semibold">In Progress</div>
+          <div class="stat-value mt-1">{{ stats.in_progress }}</div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-xl-3">
+        <div class="card card-clean stat-card stat-green p-3 h-100">
+          <div class="text-muted small fw-semibold">Resolved</div>
+          <div class="stat-value mt-1">{{ stats.resolved }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- Recent Complaints -->
+      <div class="col-lg-8">
+        <div class="card card-clean p-4 h-100">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h5 fw-bold mb-0">Recent Complaints</h2>
+            <a href="{{ url_for('complaints.my_complaints') }}" class="small text-decoration-none fw-semibold">View All</a>
+          </div>
+
+          {% if recent_complaints %}
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for comp in recent_complaints %}
+                    <tr>
+                      <td class="fw-semibold small">{{ comp.complaint_id }}</td>
+                      <td>
+                        <div class="fw-semibold">{{ comp.title }}</div>
+                        <div class="small text-muted">{{ comp.location }}</div>
+                      </td>
+                      <td class="small">{{ comp.category.category_name }}</td>
+                      <td>
+                        {% set st_class = 'status-' + comp.status.lower().replace(' ', '-') %}
+                        <span class="badge-status {{ st_class }}">{{ comp.status }}</span>
+                      </td>
+                      <td>
+                        <a href="{{ url_for('complaints.complaint_details', complaint_code=comp.complaint_id) }}"
+                           class="btn btn-sm btn-outline-primary">
+                          Details
+                        </a>
+                      </td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% else %}
+            <div class="text-center py-4 text-muted">
+              <i class="bi bi-inbox fs-2 d-block mb-2"></i>
+              You haven't reported any problems yet.
+              <div class="mt-2">
+                <a href="{{ url_for('complaints.report_complaint') }}" class="btn btn-sm btn-accent-green">
+                  Submit Your First Report
+                </a>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Notifications -->
+      <div class="col-lg-4">
+        <div class="card card-clean p-4 h-100">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h5 fw-bold mb-0">
+              Notifications
+              {% if unread_count > 0 %}
+                <span class="badge bg-success ms-1">{{ unread_count }}</span>
+              {% endif %}
+            </h2>
+            {% if unread_count > 0 %}
+              <form method="POST" action="{{ url_for('user.mark_all_notifications_read') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-link btn-sm p-0 text-decoration-none">Mark all read</button>
+              </form>
+            {% endif %}
+          </div>
+
+          {% if notifications %}
+            <div class="list-group list-group-flush">
+              {% for notif in notifications %}
+                <div class="list-group-item px-0 {% if not notif.is_read %}fw-semibold{% endif %}">
+                  <div class="small">{{ notif.message }}</div>
+                  <div class="d-flex justify-content-between align-items-center mt-1">
+                    <span class="text-muted" style="font-size: 0.75rem;">
+                      {{ notif.created_at.strftime('%Y-%m-%d %H:%M') }}
+                    </span>
+                    {% if not notif.is_read %}
+                      <form method="POST" action="{{ url_for('user.mark_notification_read', notif_id=notif.id) }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="btn btn-link btn-sm p-0 text-success" style="font-size: 0.75rem;">
+                          Mark read
+                        </button>
+                      </form>
+                    {% endif %}
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <p class="text-muted small mb-0">No notifications yet.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

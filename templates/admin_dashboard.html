@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard | Smart Community Solver{% endblock %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+  <aside class="dashboard-sidebar">
+    <div class="mb-3 pb-3 border-bottom">
+      <div class="fw-bold text-primary"><i class="bi bi-shield-lock me-1"></i>Admin Control</div>
+      <div class="small text-muted">Signed in as {{ current_admin.username }}</div>
+    </div>
+    <nav>
+      <a class="sidebar-link active" href="{{ url_for('admin.dashboard') }}">
+        <i class="bi bi-speedometer2"></i>Admin Dashboard
+      </a>
+      <a class="sidebar-link" href="{{ url_for('admin.manage_complaints') }}">
+        <i class="bi bi-kanban"></i>Manage Complaints
+      </a>
+      <a class="sidebar-link" href="{{ url_for('admin.view_users') }}">
+        <i class="bi bi-people"></i>Citizens Directory
+      </a>
+      <a class="sidebar-link" href="{{ url_for('admin.analytics') }}">
+        <i class="bi bi-bar-chart-line"></i>Analytics &amp; AI Metrics
+      </a>
+    </nav>
+  </aside>
+
+  <div class="dashboard-content">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+      <div>
+        <h1 class="h3 fw-bold mb-1">Administrator Dashboard</h1>
+        <p class="text-muted small mb-0">Live overview of community reports, priorities, and geographic distribution.</p>
+      </div>
+      <a href="{{ url_for('admin.manage_complaints') }}" class="btn btn-primary-custom">
+        <i class="bi bi-kanban me-1"></i>Manage All Complaints
+      </a>
+    </div>
+
+    <!-- 6 KPI Cards -->
+    <div class="row g-3 mb-4">
+      <div class="col-sm-6 col-xl-2">
+        <div class="card card-clean stat-card p-3 h-100">
+          <div class="text-muted small fw-semibold">Total Users</div>
+          <div class="stat-value mt-1">{{ stats.total_users }}</div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-xl-2">
+        <div class="card card-clean stat-card p-3 h-100">
+          <div class="text-muted small fw-semibold">Total Reports</div>
+          <div class="stat-value mt-1">{{ stats.total_complaints }}</div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-xl-2">
+        <div class="card card-clean stat-card stat-amber p-3 h-100">
+          <div class="text-muted small fw-semibold">Pending</div>
+          <div class="stat-value mt-1">{{ stats.pending }}</div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-xl-2">
+        <div class="card card-clean stat-card stat-blue p-3 h-100">
+          <div class="text-muted small fw-semibold">In Progress</div>
+          <div class="stat-value mt-1">{{ stats.in_progress }}</div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-xl-2">
+        <div class="card card-clean stat-card stat-green p-3 h-100">
+          <div class="text-muted small fw-semibold">Resolved</div>
+          <div class="stat-value mt-1">{{ stats.resolved }}</div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-xl-2">
+        <div class="card card-clean stat-card stat-red p-3 h-100">
+          <div class="text-muted small fw-semibold">High Priority</div>
+          <div class="stat-value mt-1 text-danger">{{ stats.high_priority }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Complaint Map -->
+    <div class="card card-clean p-4 mb-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h2 class="h5 fw-bold mb-0"><i class="bi bi-map me-2"></i>Community Complaints Map</h2>
+        <span class="small text-muted">Click any marker to view details &amp; update status</span>
+      </div>
+      <div id="adminMap" class="map-container"></div>
+    </div>
+
+    <!-- Recent Complaints -->
+    <div class="card card-clean p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 fw-bold mb-0">Recent Submissions</h2>
+        <a href="{{ url_for('admin.manage_complaints') }}" class="small fw-semibold text-decoration-none">Open Full Queue</a>
+      </div>
+      {% if recent_complaints %}
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>ID</th>
+                <th>Title &amp; Location</th>
+                <th>Citizen</th>
+                <th>Category</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for comp in recent_complaints %}
+                <tr>
+                  <td class="small fw-semibold">{{ comp.complaint_id }}</td>
+                  <td>
+                    <div class="fw-semibold">{{ comp.title }}</div>
+                    <div class="small text-muted">{{ comp.location }}</div>
+                  </td>
+                  <td class="small">{{ comp.user.full_name }}</td>
+                  <td class="small">{{ comp.category.category_name }}</td>
+                  <td>
+                    {% set pri = comp.effective_priority %}
+                    <span class="badge-status priority-{{ pri.lower() }}">{{ pri }}</span>
+                  </td>
+                  <td>
+                    {% set st_class = 'status-' + comp.status.lower().replace(' ', '-') %}
+                    <span class="badge-status {{ st_class }}">{{ comp.status }}</span>
+                  </td>
+                  <td>
+                    <a href="{{ url_for('complaints.complaint_details', complaint_code=comp.complaint_id) }}"
+                       class="btn btn-sm btn-outline-primary">Review</a>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="text-muted small mb-0">No complaints recorded yet.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const markersData = {{ map_complaints | tojson }};
+    const defaultCenter = markersData.length
+      ? [markersData[0].latitude, markersData[0].longitude]
+      : [20.5937, 78.9629];
+    const defaultZoom = markersData.length ? 12 : 5;
+
+    const map = L.map("adminMap").setView(defaultCenter, defaultZoom);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: "&copy; OpenStreetMap contributors"
+    }).addTo(map);
+
+    const statusColors = {
+      "Pending": "#f59e0b",
+      "In Progress": "#0284c7",
+      "Resolved": "#16a34a",
+      "Rejected": "#dc2626"
+    };
+
+    const bounds = [];
+    markersData.forEach((item) => {
+      const color = statusColors[item.status] || "#0f2942";
+      const circle = L.circleMarker([item.latitude, item.longitude], {
+        radius: 9,
+        fillColor: color,
+        color: "#ffffff",
+        weight: 2,
+        opacity: 1,
+        fillOpacity: 0.9
+      }).addTo(map);
+
+      const popupHtml = `
+        <div style="min-width: 190px;">
+          <div class="fw-bold small text-primary">${escapeHtml(item.complaint_id)}</div>
+          <div class="fw-semibold mb-1">${escapeHtml(item.title)}</div>
+          <div class="small text-muted mb-1">${escapeHtml(item.category)} &bull; ${escapeHtml(item.priority)} Priority</div>
+          <div class="small mb-2">Status: <strong>${escapeHtml(item.status)}</strong></div>
+          <a href="${item.detail_url}" class="btn btn-sm btn-primary text-white w-100">Inspect Complaint</a>
+        </div>
+      `;
+      circle.bindPopup(popupHtml);
+      bounds.push([item.latitude, item.longitude]);
+    });
+
+    if (bounds.length > 1) {
+      map.fitBounds(bounds, { padding: [30, 30] });
+    }
+  });
+</script>
+{% endblock %}
+

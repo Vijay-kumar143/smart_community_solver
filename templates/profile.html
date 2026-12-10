@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Edit Profile | Smart Community Solver{% endblock %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+  <aside class="dashboard-sidebar">
+    <div class="mb-3 pb-3 border-bottom">
+      <div class="fw-bold text-primary">{{ user.full_name }}</div>
+      <div class="small text-muted text-truncate">{{ user.email }}</div>
+    </div>
+    <nav>
+      <a class="sidebar-link" href="{{ url_for('user.dashboard') }}">
+        <i class="bi bi-speedometer2"></i>Dashboard
+      </a>
+      <a class="sidebar-link" href="{{ url_for('complaints.report_complaint') }}">
+        <i class="bi bi-plus-circle"></i>Report a Problem
+      </a>
+      <a class="sidebar-link" href="{{ url_for('complaints.my_complaints') }}">
+        <i class="bi bi-list-ul"></i>My Complaints
+      </a>
+      <a class="sidebar-link active" href="{{ url_for('user.profile') }}">
+        <i class="bi bi-person-gear"></i>Edit Profile
+      </a>
+    </nav>
+  </aside>
+
+  <div class="dashboard-content">
+    <div class="card card-clean p-4 p-md-5">
+      <h1 class="h4 fw-bold mb-1">Edit Profile</h1>
+      <p class="text-muted small mb-4">Update your contact information or change your account password.</p>
+
+      <form method="POST" action="{{ url_for('user.profile') }}" data-loading-form>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="full_name" class="form-label fw-semibold">Full Name</label>
+            <input type="text" class="form-control" id="full_name" name="full_name"
+                   value="{{ user.full_name }}" required minlength="2" maxlength="120">
+          </div>
+          <div class="col-md-6">
+            <label for="phone" class="form-label fw-semibold">Phone Number</label>
+            <input type="tel" class="form-control" id="phone" name="phone"
+                   value="{{ user.phone }}" required minlength="7" maxlength="20">
+          </div>
+          <div class="col-12">
+            <label for="email" class="form-label fw-semibold">Email Address</label>
+            <input type="email" class="form-control" id="email" name="email"
+                   value="{{ user.email }}" required maxlength="150">
+          </div>
+        </div>
+
+        <hr class="my-4">
+        <h2 class="h6 fw-bold mb-3">Change Password <span class="text-muted fw-normal">(Optional)</span></h2>
+
+        <div class="row g-3 mb-4">
+          <div class="col-md-4">
+            <label for="current_password" class="form-label small fw-semibold">Current Password</label>
+            <input type="password" class="form-control" id="current_password" name="current_password">
+          </div>
+          <div class="col-md-4">
+            <label for="new_password" class="form-label small fw-semibold">New Password</label>
+            <input type="password" class="form-control" id="new_password" name="new_password" minlength="8">
+          </div>
+          <div class="col-md-4">
+            <label for="confirm_password" class="form-label small fw-semibold">Confirm New Password</label>
+            <input type="password" class="form-control" id="confirm_password" name="confirm_password" minlength="8">
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary-custom px-4" data-loading-text="Saving...">
+          <i class="bi bi-save me-1"></i>Save Changes
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
